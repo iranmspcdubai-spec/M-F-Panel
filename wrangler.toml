@@ -1,0 +1,50 @@
+﻿# wrangler.toml — M&F Panel
+#
+# ⚠️ قبل از دیپلوی حتماً این کارها را بکنید:
+#   1) یک KV namespace در Cloudflare بسازید (از داشبورد یا با wrangler)
+#   2) شناسه (ID) واقعی آن را در خط `id = "..."` زیر بگذارید
+#   3) رمز مدیر را به‌صورت Secret تنظیم کنید:
+#        npx wrangler secret put ADMIN_PASS
+#
+# نکته درباره Cloudflare Workers Builds (CI):
+#   اگر از Workers Builds استفاده می‌کنید، نام Worker از نام repo گرفته می‌شود.
+#   repo شما m-f-panel است پس name را هم همین گذاشتم تا warning نگیرید.
+
+name = "m-f-panel"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+# Optional: custom route / domain
+# routes = [
+#   { pattern = "panel.example.com/*", zone_name = "example.com" }
+# ]
+
+# ─────────────────────────────────────────────────────────────
+# KV namespace binding — نام متغیر حتماً باید "DB" باشد.
+# شناسه (id) را با ID واقعی namespace خودتان جایگزین کنید.
+# برای ساخت namespace:
+#   npx wrangler kv namespace create MF_PANEL_DB
+# خروجی چیزی شبیه این می‌دهد:
+#   { "id": "abcd1234efgh5678...", "title": "MF_PANEL_DB" }
+# آن id را در خط زیر بگذارید.
+# ─────────────────────────────────────────────────────────────
+[[kv_namespaces]]
+binding = "DB"
+id = "172990fbe40d428aa48801b2d8d4ed18"
+# preview_id = "PASTE_PREVIEW_KV_NAMESPACE_ID_HERE"  # فقط برای wrangler dev
+
+# Non-secret environment variables
+[vars]
+ADMIN_USER = "admin"
+# SECRET_PATH = "my-private-path"   # اختیاری: پیشوند URL برای پنل و ساب
+# PROXYIP = ""                       # اختیاری: IP جایگزین سراسری
+
+# ADMIN_PASS را از اینجا ندهید؛ به‌صورت Secret تنظیم کنید:
+# npx wrangler secret put ADMIN_PASS
+# یا از داشبورد Cloudflare: Workers & Pages → m-f-panel → Settings → Variables → Add (type: Secret)
+
+# Observability (اختیاری)
+[observability]
+enabled = true
+
