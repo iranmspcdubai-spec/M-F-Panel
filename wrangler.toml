@@ -1,0 +1,40 @@
+# wrangler.toml — M&F Panel
+# Deploy with: npx wrangler deploy
+# 1. Create a KV namespace first:
+#      npx wrangler kv namespace create MF_PANEL_DB
+#    Copy the returned id into kv_namespaces.id below (or set it as a secret).
+# 2. Set your admin password as a secret:
+#      npx wrangler secret put ADMIN_PASS
+# 3. Deploy:
+#      npx wrangler deploy
+
+name = "mf-panel"
+main = "worker.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+# Optional: custom route / domain
+# routes = [
+#   { pattern = "panel.example.com/*", zone_name = "example.com" }
+# ]
+
+# KV namespace binding — the variable name MUST be "DB"
+# Replace <KV_NAMESPACE_ID> with the id returned by:
+#   npx wrangler kv namespace create MF_PANEL_DB
+[[kv_namespaces]]
+binding = "DB"
+id = "<KV_NAMESPACE_ID>"
+# preview_id = "<PREVIEW_KV_NAMESPACE_ID>"  # optional, for wrangler dev
+
+# Non-secret environment variables (use `wrangler secret put` for ADMIN_PASS)
+[vars]
+ADMIN_USER = "admin"
+# SECRET_PATH = "my-private-path"   # optional URL prefix for the panel/sub routes
+# PROXYIP = ""                       # optional global fallback proxy IP/host
+
+# ADMIN_PASS should be set as a secret, not here:
+#   npx wrangler secret put ADMIN_PASS
+
+# Observability (optional)
+[observability]
+enabled = true
