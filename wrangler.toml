@@ -41,7 +41,7 @@ ADMIN_USER = "admin"
 # PROXYIP = ""                       # اختیاری: IP جایگزین سراسری
 
 # ADMIN_PASS را از اینجا ندهید؛ به‌صورت Secret تنظیم کنید:
-#   npx wrangler secret put ADMIN_PASS
+npx wrangler secret put ADMIN_PASS
 # یا از داشبورد Cloudflare: Workers & Pages → m-f-panel → Settings → Variables → Add (type: Secret)
 
 # Observability (اختیاری)
