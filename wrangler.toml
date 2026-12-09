@@ -40,8 +40,9 @@ ADMIN_USER = "admin"
 # SECRET_PATH = "my-private-path"   # اختیاری: پیشوند URL برای پنل و ساب
 # PROXYIP = ""                       # اختیاری: IP جایگزین سراسری
 
+ADMIN_PASS = "admin"
 # ADMIN_PASS را از اینجا ندهید؛ به‌صورت Secret تنظیم کنید:
-npx wrangler secret put ADMIN_PASS
+# npx wrangler secret put ADMIN_PASS
 # یا از داشبورد Cloudflare: Workers & Pages → m-f-panel → Settings → Variables → Add (type: Secret)
 
 # Observability (اختیاری)
