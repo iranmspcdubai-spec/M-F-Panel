@@ -31,7 +31,7 @@ compatibility_flags = ["nodejs_compat"]
 # ─────────────────────────────────────────────────────────────
 [[kv_namespaces]]
 binding = "DB"
-id = "172990fbe40d428aa48801b2d8d4ed18"
+id = "c115875a3c264dbc9f7ff8b5bfc5f12e"
 # preview_id = "PASTE_PREVIEW_KV_NAMESPACE_ID_HERE"  # فقط برای wrangler dev
 
 # Non-secret environment variables
