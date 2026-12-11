@@ -1,0 +1,31 @@
+{
+  "name": "mf-panel",
+  "version": "1.1.0",
+  "description": "M&F Panel — Cloudflare Workers VPN/proxy management panel with Telegram deployer bot",
+  "main": "worker.js",
+  "type": "module",
+  "scripts": {
+    "start": "node bot.js",
+    "bot": "node bot.js",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "kv:create": "wrangler kv namespace create MF_PANEL_DB",
+    "secret:pass": "wrangler secret put ADMIN_PASS",
+    "tail": "wrangler tail"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "vpn",
+    "proxy",
+    "vless",
+    "vmess",
+    "trojan",
+    "shadowsocks",
+    "panel",
+    "telegram-bot"
+  ],
+  "license": "MIT"
+}
