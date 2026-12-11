@@ -24,7 +24,7 @@ preview_urls = false
 #    ابتدا «npx wrangler kv namespace create» بزنید و شناسه جدید را اینجا بگذارید (علت خطای دیپلوی/1101)
 [[kv_namespaces]]
 binding = "DB"
-id = "172990fbe40d428aa48801b2d8d4ed18"
+id = "3eddcb91d19f48ddb2fafb35cd44ed9e"
 
 # ── متغیرهای غیرمحرمانه ────────────────────────────────────
 [vars]
